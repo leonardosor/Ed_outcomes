@@ -1,85 +1,58 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
+# Node / Next.js
+node_modules/
+.next/
 
 # Environment
 .env
 *.env.*
+!.env.local.example
 venv/
 .venv/
 
-# PostgreSQL password file
-.pgpass
+# Python (convex-vercel/src, scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+catboost_info/
+*supervised*
+
+# Data / outputs
+outputs/
+*.csv
+*.parquet
+db_backup/
+*.sql
+*.dump
+*.db
+*.sqlite
+*tiger*
+scripts/**/convex_export/
+
+# Local config with real DB credentials — never commit
+config.json
+**/config.json
 
 # Logs
 logs/
 *.log
-
-# Outputs
-outputs/
-*.csv
-*.parquet
-
-# Machine Learning
-catboost_info/
-target/
 
 # Build
 build/
 dist/
 *.egg-info/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# OS/Editor
+# OS / editor
 .DS_Store
 Thumbs.db
 *.swp
 *.tmp
 
-# Databases
-*.db
-*.sqlite
-db_backup/*.sql
-*.dump
-*.sql
-
-# Keep config tracked
-!config.json
-
-*tiger*
-
-
-*supervised*
-dbt_project/target/
-
-# Claude/AI settings
+# Claude / agent tooling
 .claude/
-.claude/**
 *.claude.*
-
-# Streamlit secrets
-.streamlit/secrets.toml
-app/.streamlit/secrets.toml
-
-*.md
-
-# convex data exports
-scripts/**/convex_export/
-
-# convex data exports
-scripts/**/convex_export/
-
-# Node
-node_modules/
-.next/
-
-# Local agent worktrees (embedded git repos)
 .kilo/
+.agents/
 
-
-# Local config with real DB credentials — never commit
-config.json
-**/config.json
+# Docs are local unless force-added
+*.md
