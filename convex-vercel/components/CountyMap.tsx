@@ -91,9 +91,9 @@ export default function CountyMap({
   const [hoverInfo, setHoverInfo] = useState<HoverInfo | null>(null);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const theme = useResolvedTheme();
-  const noData = theme === 'dark' ? '#3a3731' : '#d9d2c4';
-  const line = theme === 'dark' ? '#12110f' : '#fffdf8';
-  const accent = theme === 'dark' ? '#9d8cff' : '#4b2fc4';
+  const noData = theme === 'dark' ? '#2e2e2e' : '#e8e8e8';
+  const line = theme === 'dark' ? '#121212' : '#ffffff';
+  const accent = theme === 'dark' ? '#3fb950' : '#1a8917';
 
   useEffect(() => {
     // Cancellation guard: rapid state switches can resolve out of order;

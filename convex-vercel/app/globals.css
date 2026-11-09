@@ -1,70 +1,70 @@
 @import "tailwindcss";
 
 /* ── Design tokens ─────────────────────────────────────────────
- * Warm "paper" editorial palette. Light is default; dark applies via
+ * Medium-style palette: white page, near-black ink, light rules, green accent. Light is default; dark applies via
  * system preference unless the user forced light, or when forced dark. */
 :root {
-  --bg: #f6f2ea;
-  --surface: #fffdf8;
-  --sunken: #eee8dc;
-  --border: #e0d8c8;
-  --border-strong: #c9bfab;
-  --text: #1c1a17;
-  --muted: #6c6559;
-  --accent: #4b2fc4;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --sunken: #f9f9f9;
+  --border: #f2f2f2;
+  --border-strong: #e6e6e6;
+  --text: #242424;
+  --muted: #6b6b6b;
+  --accent: #1a8917;
   --accent-ink: #ffffff;
-  --row-hover: #f1ebdf;
-  --positive: #1d7a4c;
-  --negative: #b4361c;
-  --dot: #5b21b6;
-  --trend: #c2410c;
-  --map-line: #fffdf8;
-  --no-data: #d9d2c4;
-  --shadow: 0 1px 2px rgb(60 45 20 / 0.06), 0 8px 24px -12px rgb(60 45 20 / 0.18);
+  --row-hover: #fafafa;
+  --positive: #1a8917;
+  --negative: #c94a29;
+  --dot: #6b6b6b;
+  --trend: #1a8917;
+  --map-line: #ffffff;
+  --no-data: #e8e8e8;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #12110f;
-    --surface: #1a1916;
-    --sunken: #22201c;
-    --border: #2f2c27;
-    --border-strong: #45413a;
-    --text: #ede8de;
-    --muted: #a39c8f;
-    --accent: #9d8cff;
-    --accent-ink: #12110f;
-    --row-hover: #23211d;
-    --positive: #4fc58b;
+    --bg: #121212;
+    --surface: #181818;
+    --sunken: #1f1f1f;
+    --border: #2a2a2a;
+    --border-strong: #3a3a3a;
+    --text: #e6e6e6;
+    --muted: #a8a8a8;
+    --accent: #3fb950;
+    --accent-ink: #121212;
+    --row-hover: #1e1e1e;
+    --positive: #3fb950;
     --negative: #f0805f;
-    --dot: #b39dff;
-    --trend: #fb923c;
-    --map-line: #12110f;
-    --no-data: #3a3731;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    --dot: #a8a8a8;
+    --trend: #3fb950;
+    --map-line: #121212;
+    --no-data: #2e2e2e;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.5);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #12110f;
-  --surface: #1a1916;
-  --sunken: #22201c;
-  --border: #2f2c27;
-  --border-strong: #45413a;
-  --text: #ede8de;
-  --muted: #a39c8f;
-  --accent: #9d8cff;
-  --accent-ink: #12110f;
-  --row-hover: #23211d;
-  --positive: #4fc58b;
+  --bg: #121212;
+  --surface: #181818;
+  --sunken: #1f1f1f;
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --text: #e6e6e6;
+  --muted: #a8a8a8;
+  --accent: #3fb950;
+  --accent-ink: #121212;
+  --row-hover: #1e1e1e;
+  --positive: #3fb950;
   --negative: #f0805f;
-  --dot: #b39dff;
-  --trend: #fb923c;
-  --map-line: #12110f;
-  --no-data: #3a3731;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --dot: #a8a8a8;
+  --trend: #3fb950;
+  --map-line: #121212;
+  --no-data: #2e2e2e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
 
@@ -107,8 +107,8 @@ body {
 @layer components {
   .card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
     box-shadow: var(--shadow);
   }
   .kicker {
@@ -125,8 +125,8 @@ body {
     max-width: 260px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
     padding: 0.55rem 0.75rem;
     font-size: 0.82rem;
     line-height: 1.45;
@@ -140,7 +140,7 @@ body {
     );
     background-size: 300% 100%;
     animation: shimmer 1.6s ease-in-out infinite;
-    border-radius: 14px;
+    border-radius: 8px;
   }
 }
 

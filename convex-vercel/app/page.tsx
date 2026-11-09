@@ -665,7 +665,7 @@ export default function Home() {
                   <ChoroplethMap stateStats={states!} onStateSelect={setSelectedState} />
                 )
               ) : (
-                <div className="flex h-full items-center justify-center rounded-[14px] border border-dashed border-line-strong text-sm text-muted">
+                <div className="flex h-full items-center justify-center rounded-[8px] border border-dashed border-line-strong text-sm text-muted">
                   {!loaded ? "Connecting to Convex…" : "No data — run npx convex import"}
                 </div>
               )}
