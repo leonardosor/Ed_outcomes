@@ -142,7 +142,7 @@ function SortTh({ label, sortKey, sort, onSort, align = "left" }: SortThProps) {
       onClick={() => onSort(sortKey)}
       aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
       className={clsx(
-        "kicker sticky top-0 z-[1] bg-surface px-4 py-3 font-normal cursor-pointer select-none whitespace-nowrap border-b border-line transition-colors hover:text-ink",
+        "kicker sticky top-0 z-[1] bg-sunken px-4 py-3 font-normal cursor-pointer select-none whitespace-nowrap border-b border-line transition-colors hover:text-ink",
         align === "right" ? "text-right" : "text-left",
         active && "!text-ink"
       )}
@@ -211,15 +211,13 @@ function Section({
 }) {
   return (
     <section className="rise space-y-6">
-      <header className="grid gap-x-8 gap-y-2 border-t border-ink pt-4 md:grid-cols-[12rem_1fr]">
-        <div className="kicker flex gap-3">
-          <span className="text-accent">{n}</span>
+      <header className="max-w-3xl">
+        <div className="kicker flex items-center gap-2.5">
+          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-accent/10 px-1.5 text-accent tracking-normal">{n}</span>
           {kicker}
         </div>
-        <div className="max-w-3xl">
-          <h2 className="font-serif text-[1.9rem] leading-tight tracking-tight">{title}</h2>
-          {dek && <p className="mt-2 text-muted leading-relaxed">{dek}</p>}
-        </div>
+        <h2 className="mt-3 font-serif text-[1.85rem] leading-tight tracking-tight">{title}</h2>
+        {dek && <p className="mt-2 leading-relaxed text-muted">{dek}</p>}
       </header>
       {children}
     </section>
@@ -228,10 +226,10 @@ function Section({
 
 function Kpi({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="min-w-0 py-4 pr-5 md:pl-5 md:first:pl-0">
+    <div className="card min-w-0 px-5 py-4 transition-shadow hover:shadow-md">
       <div className="kicker">{label}</div>
-      <div className="mt-1 font-serif text-3xl tabular-nums tracking-tight">{value}</div>
-      {sub && <div className="mt-0.5 truncate text-xs text-muted">{sub}</div>}
+      <div className="mt-2 font-serif text-[2rem] leading-none tabular-nums tracking-tight">{value}</div>
+      {sub && <div className="mt-2 truncate text-xs text-muted">{sub}</div>}
     </div>
   );
 }
@@ -598,11 +596,11 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl space-y-16 px-5 pb-20 sm:px-8">
+      <div className="mx-auto max-w-7xl space-y-14 px-5 pb-20 sm:px-8">
         {/* ── Hero ── */}
-        <header className="rise pt-12 sm:pt-16">
+        <header className="rise pt-10 sm:pt-14">
           <div className="kicker">Grade-8 math · US public schools · 2020–21</div>
-          <h1 className="mt-4 max-w-4xl font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="mt-4 max-w-4xl font-serif text-[2.4rem] leading-[1.05] tracking-tight sm:text-[3.4rem]">
             Does affluence predict <em className="text-accent">math scores</em>?
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
@@ -613,7 +611,7 @@ export default function Home() {
           </p>
 
           {/* KPI strip */}
-          <div className="mt-10 grid grid-cols-2 border-y border-line md:grid-cols-4 md:divide-x md:divide-line">
+          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             <Kpi
               label="Schools"
               value={kpi.schools != null ? kpi.schools.toLocaleString() : "—"}
@@ -641,11 +639,11 @@ export default function Home() {
               ? "Each dot is a school, coloured by its math proficiency. Click one to find it in the table."
               : selectedState
               ? "Counties coloured by average math proficiency. Click one to see its schools."
-              : "States coloured by average grade-8 math proficiency. Click a state — or a dot in the chart — to drill in."
+              : "States coloured by average grade-8 math proficiency. Click a state to drill in; the AI read updates with every view."
           }
         >
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-            <div className="h-[420px] lg:col-span-2 lg:h-[560px]">
+            <div className="h-[420px] lg:col-span-2 lg:h-[580px]">
               {ready ? (
                 selectedState ? (
                   counties === undefined ? (
@@ -665,44 +663,55 @@ export default function Home() {
                   <ChoroplethMap stateStats={states!} onStateSelect={setSelectedState} />
                 )
               ) : (
-                <div className="flex h-full items-center justify-center rounded-[8px] border border-dashed border-line-strong text-sm text-muted">
+                <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-line-strong text-sm text-muted">
                   {!loaded ? "Connecting to Convex…" : "No data — run npx convex import"}
                 </div>
               )}
             </div>
-            <div className="flex flex-col gap-5">
-              <PearsonPanel
-                pearsonR={pearsonData?.r ?? null}
-                label={pearsonData?.label}
-                schoolCount={pearsonData?.count}
-                noSelection={pearsonData === null}
-                loading={pearsonLoading}
-              />
-              <div>
-                <div className="kicker mb-2">High-income share vs. math, by {unitLabel.replace(/s$/, "")}</div>
-                <ScatterPlot
-                  data={scatterData}
-                  loading={scatterLoading}
-                  xLabel={selectedState ? "Income %" : "Avg Income %"}
-                  yLabel={selectedState ? "Math %" : "Avg Math %"}
-                  onPointClick={handleScatterClick}
-                  height={selectedState ? 250 : 280}
-                />
-              </div>
+            <div className="lg:h-[580px]">
+              {ready ? (
+                <InsightsPanel context={insightsContext} ready={insightsReady} />
+              ) : (
+                <div className="skeleton h-full min-h-[420px] w-full" />
+              )}
             </div>
           </div>
         </Section>
 
         {ready && (
           <>
-            {/* ── 02 AI read ── */}
+            {/* ── 02 Correlation ── */}
             <Section
               n="02"
-              kicker="The AI read"
-              title={<>What stands out in {insightsContext.label}</>}
-              dek="A generated narrative over the figures on screen, plus open-ended questions."
+              kicker="The correlation"
+              title={<>Income and math, {pearsonData ? <>within {pearsonData.label}</> : "across states"}</>}
+              dek={
+                selectedCounty
+                  ? "Each dot is a school. Click one to find it in the table below."
+                  : selectedState
+                  ? "Each dot is a district in the state. The dashed line is the least-squares fit."
+                  : "Each dot is a state average. Click a dot to drill into that state."
+              }
             >
-              <InsightsPanel context={insightsContext} ready={insightsReady} />
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+                <PearsonPanel
+                  pearsonR={pearsonData ? pearsonData.r : pearsonR(scatterData)}
+                  label={pearsonData?.label ?? "Across states"}
+                  schoolCount={pearsonData ? pearsonData.count : scatterData.length}
+                  countLabel={pearsonData ? "schools" : "states"}
+                  loading={pearsonLoading || (!selectedState && scatterLoading)}
+                />
+                <div className="lg:col-span-2">
+                  <ScatterPlot
+                    data={scatterData}
+                    loading={scatterLoading}
+                    xLabel={selectedState ? "High-income households %" : "Avg high-income households %"}
+                    yLabel={selectedState ? "Math proficient %" : "Avg math proficient %"}
+                    onPointClick={handleScatterClick}
+                    height={340}
+                  />
+                </div>
+              </div>
             </Section>
 
             {/* ── 03 Income brackets ── */}
@@ -849,7 +858,7 @@ export default function Home() {
               <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
                 {extraMetricPanels.map(({ metric, scatter, pearson, loading }) => (
                   <div key={metric.key} className="flex flex-col gap-3">
-                    <h3 className="font-serif text-xl">{metric.label}</h3>
+                    <h3 className="font-serif text-xl tracking-tight">{metric.label}</h3>
                     <PearsonPanel
                       pearsonR={pearson?.r ?? null}
                       label={pearson?.label}

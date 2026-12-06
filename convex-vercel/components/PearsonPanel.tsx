@@ -7,6 +7,8 @@ interface PearsonPanelProps {
   pearsonR: number | null | undefined;
   label?: string;
   schoolCount?: number;
+  /** Noun for the n count (default "schools"). */
+  countLabel?: string;
   noSelection?: boolean;
   loading?: boolean;
   /** Smaller variant for the secondary factor cards. */
@@ -20,6 +22,7 @@ export default function PearsonPanel({
   pearsonR,
   label,
   schoolCount,
+  countLabel = 'schools',
   noSelection,
   loading,
   compact,
@@ -51,8 +54,8 @@ export default function PearsonPanel({
         {!noSelection && (
           <div className="text-right text-xs text-muted shrink-0 max-w-[45%]">
             {label && <div className="truncate font-medium text-ink">{label}</div>}
-            {schoolCount != null && <div className="font-mono">n = {schoolCount.toLocaleString()}</div>}
-            {!hasR && <div>fewer than 3 schools</div>}
+            {schoolCount != null && <div className="font-mono">n = {schoolCount.toLocaleString()} {countLabel}</div>}
+            {!hasR && <div>fewer than 3 {countLabel}</div>}
           </div>
         )}
       </div>
@@ -77,7 +80,7 @@ export default function PearsonPanel({
       )}
 
       {!compact && (
-        <p className="border-t border-line pt-3 text-xs leading-snug text-muted">
+        <p className="mt-auto border-t border-line pt-3 text-xs leading-snug text-muted">
           Association, not causation. Many factors shape educational outcomes.
         </p>
       )}

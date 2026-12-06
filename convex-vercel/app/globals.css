@@ -20,7 +20,7 @@
   --trend: #1a8917;
   --map-line: #ffffff;
   --no-data: #e8e8e8;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px -8px rgb(0 0 0 / 0.06);
   color-scheme: light;
 }
 
@@ -108,7 +108,7 @@ body {
   .card {
     background: var(--surface);
     border: 1px solid var(--border-strong);
-    border-radius: 8px;
+    border-radius: 12px;
     box-shadow: var(--shadow);
   }
   .kicker {
@@ -140,7 +140,7 @@ body {
     );
     background-size: 300% 100%;
     animation: shimmer 1.6s ease-in-out infinite;
-    border-radius: 8px;
+    border-radius: 12px;
   }
 }
 
